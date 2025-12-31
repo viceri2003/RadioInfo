@@ -22,7 +22,8 @@ public class RadioModel {
     }
 
     public void updateSchedule(int channelId, List<Program> programs) {
-
+        scheduleCache.put(channelId, programs);
+        lastUpdateTimestamp.put(channelId, System.currentTimeMillis());
     }
 
     public List<Program> getSchedule(int channelId) {
