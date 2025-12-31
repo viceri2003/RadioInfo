@@ -22,5 +22,12 @@ public class Program {
         return title;
     }
 
+    public String getDescription() {
+        return description;
+    }
+    public LocalDateTime getStartTime() {
+        return startTime;
+    }
+
 
 }
