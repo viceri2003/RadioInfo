@@ -31,6 +31,9 @@ public class Program {
     public LocalDateTime getEndTime() {
         return endTime;
     }
+    public String getImageUrl() {
+        return imageUrl;
+    }
 
 
 }
