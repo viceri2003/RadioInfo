@@ -34,4 +34,8 @@ public class RadioModel {
 
     }
 
+    public void forceUpdate(int channelId) {
+        lastUpdateTimestamp.remove(channelId);
+    }
+
 }
