@@ -15,6 +15,12 @@ public class RadioModel {
         }
     }
 
-    public
+    public List<Channel> getChannels() {
+        synchronized (channels) {
+            return new ArrayList<>(channels);
+        }
+    }
+
+
 
 }
