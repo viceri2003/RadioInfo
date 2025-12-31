@@ -28,6 +28,9 @@ public class Program {
     public LocalDateTime getStartTime() {
         return startTime;
     }
+    public LocalDateTime getEndTime() {
+        return endTime;
+    }
 
 
 }
