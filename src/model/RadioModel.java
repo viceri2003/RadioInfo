@@ -8,12 +8,13 @@ public class RadioModel {
     private final Map<Integer, Long> lastUpdateTimestamp = new ConcurrentHashMap<>();
     private final List<Channel> channels = Collections.synchronizedList(new ArrayList<>());
 
-    private void updateChannels(List<Channel> newChannels) {
+    public void updateChannels(List<Channel> newChannels) {
         synchronized (channels) {
             channels.clear();
             channels.addAll(newChannels);
         }
     }
 
+    public
 
 }
