@@ -23,4 +23,5 @@ public class Channel {
     public String getImageUrl() {
         return imageUrl;
     }
+
 }
