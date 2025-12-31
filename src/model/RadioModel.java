@@ -27,7 +27,7 @@ public class RadioModel {
     }
 
     public List<Program> getSchedule(int channelId) {
-
+        return scheduleCache.getOrDefault(channelId, new ArrayList<>());
     }
 
     public boolean needsUpdate(int channelId) {
