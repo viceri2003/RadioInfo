@@ -21,6 +21,8 @@ public class RadioModel {
         }
     }
 
+    public void updateSchedule(int channelId, List<Program> programs) {
 
+    }
 
 }
