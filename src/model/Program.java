@@ -10,7 +10,13 @@ public class Program {
     private final LocalDateTime endTime;
     private final String imageUrl;
 
-    public Program(String title, String description, LocalDateTime startTime, LocalDateTime endTime, String imageUrl) {}
+    public Program(String title, String description, LocalDateTime startTime, LocalDateTime endTime, String imageUrl) {
+        this.title = title;
+        this.description = description;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.imageUrl = imageUrl;
+    }
 
 
 }
