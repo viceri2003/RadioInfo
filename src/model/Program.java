@@ -18,5 +18,9 @@ public class Program {
         this.imageUrl = imageUrl;
     }
 
+    public String getTitle() {
+        return title;
+    }
+
 
 }
