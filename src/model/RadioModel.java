@@ -25,4 +25,12 @@ public class RadioModel {
 
     }
 
+    public List<Program> getSchedule(int channelId) {
+
+    }
+
+    public boolean needsUpdate(int channelId) {
+
+    }
+
 }
