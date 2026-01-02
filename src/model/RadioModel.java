@@ -2,6 +2,7 @@ package model;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 
 public class RadioModel {
     private final Map<Integer, List<Program>> scheduleCache = new ConcurrentHashMap<>();
@@ -31,7 +32,13 @@ public class RadioModel {
     }
 
     public boolean needsUpdate(int channelId) {
+        Long lastUpdate = lastUpdateTimestamp.get(channelId);
+        if(lastUpdate == null) {
+            return true;
+        }
 
+        long oneHourInMills = 3600000;
+        return (System.currentTimeMillis() - lastUpdate) > oneHourInMills;
     }
 
     public void forceUpdate(int channelId) {
