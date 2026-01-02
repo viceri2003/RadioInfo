@@ -25,6 +25,12 @@ public class Parser {
         Document doc = stringToDocument(xmlData);
         NodeList nodes = doc.getElementsByTagName("channel");
 
+        for(int i = 0; i < nodes.getLength(); i++) {
+            Element el =  (Element) nodes.item(i);
+            int id = Integer.parseInt(el.getAttribute("id"));
+            String name = el.getAttribute("name");
+            String image = getElementText(el, "image");
+        }
     }
 
 
