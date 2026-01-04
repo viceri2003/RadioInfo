@@ -30,5 +30,17 @@ public class ProgramTableModel extends AbstractTableModel {
         return columnNames[col];
     }
     @Override
-    public Object getValueAt(int rowIndex, int columnIndex) {}
+    public Object getValueAt(int rowIndex, int columnIndex) {
+        Program p = programs.get(rowIndex);
+        return switch (columnIndex) {
+            case 0 -> p.getTitle();
+            case 1 -> p.getStartTime().format(formatter);
+            case 2 -> p.getEndTime().format(formatter);
+            default -> null;
+        };
+    }
+
+    public Program getProgram(int row) {
+        return programs.get(row);
+    }
 }
