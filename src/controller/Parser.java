@@ -38,19 +38,33 @@ public class Parser {
 
 
     public List<Program> parseSchedule(String xmlData) throws Exception {
+        List<Program> list = new ArrayList<>();
+        Document doc = stringToDocument(xmlData);
+        NodeList nodes = doc.getElementsByTagName("scheduledepisode");
 
+        for (int i = 0; i < nodes.getLength(); i++) {
+            Element el = (Element) nodes.item(i);
+
+        }
 
 
     }
 
 
     public LocalDateTime parseSrTime(String utcStr) {
-
-
+        if(utcStr == null || utcStr.isEmpty()){
+            return LocalDateTime.now();
+        }
+        ZonedDateTime zonedDateTime = ZonedDateTime.parse(utcStr);
+        return zonedDateTime.withZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime();
     }
 
     private String getElementText(Element parent, String tagName){
         NodeList nl = parent.getElementsByTagName(tagName);
+        if(nl.getLength() > 0){
+            return nl.item(0).getTextContent();
+        }
+        return "";
     }
 
     private Document stringToDocument(String xmlData) throws Exception {
@@ -60,8 +74,5 @@ public class Parser {
         return (Document) builder.parse(new ByteArrayInputStream(xmlData.getBytes("UTF-8")));
 
     }
-
-
-
 
 }
