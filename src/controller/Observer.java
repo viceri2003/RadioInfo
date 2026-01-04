@@ -4,6 +4,7 @@ import model.Channel;
 import model.Program;
 import java.util.List;
 
-public class Observer {
-
-}
+public interface Observer {
+    void channelsAvailable(List<Channel> channels);
+    void scheduleAvailable(int channelId, List<Program> programs);
+    
