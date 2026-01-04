@@ -44,8 +44,16 @@ public class Parser {
 
         for (int i = 0; i < nodes.getLength(); i++) {
             Element el = (Element) nodes.item(i);
+            String title  = getElementText(el, "title");
+            String description = getElementText(el, "description");
+            LocalDateTime start = parseSrTime(getElementText(el, "starttimeutc"));
+            LocalDateTime end = parseSrTime(getElementText(el, "endtimeutc"));
+            String img = getElementText(el, "imageurl");
 
+            list.add(new Program(title, description, start, end, img));
         }
+
+        return list;
 
 
     }
