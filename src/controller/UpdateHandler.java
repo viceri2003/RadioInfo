@@ -4,8 +4,6 @@ import javax.swing.*;
 import model.Program;
 import model.Channel;
 
-
-
 public class UpdateHandler extends SwingWorker<Void, Void> {
     private final Integer channelId;
     private final Observer observer;
@@ -24,6 +22,8 @@ public class UpdateHandler extends SwingWorker<Void, Void> {
 
     @Override
     protected Void doInBackground() throws Exception {
-        return null;
+        if(channelId == null){
+
+        }
     }
 }

@@ -33,6 +33,4 @@ public class Program {
     public String getImageUrl() {
         return imageUrl;
     }
-
-
 }
