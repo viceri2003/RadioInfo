@@ -70,7 +70,16 @@ public class RadioInfo extends JFrame implements Observer {
             if(e.getValueIsAdjusting()){
                 updateDetailView();
             }
-        })
+        });
+        JScrollPane tableScroll = new JScrollPane(table);
+
+        descriptionArea = new JTextArea();
+        descriptionArea.setEditable(false);
+        descriptionArea.setLineWrap(true);
+        descriptionArea.setWrapStyleWord(true);
+        descriptionArea.setBorder(BorderFactory.createTitledBorder("Programinformation"));
+        JScrollPane descriptionScroll = new JScrollPane(descriptionArea);
+        descriptionScroll.setPreferredSize(new Dimension(800, 150));
     }
 
     private void updateDetailView(){
