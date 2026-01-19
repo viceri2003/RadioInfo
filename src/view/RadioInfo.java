@@ -50,6 +50,11 @@ public class RadioInfo extends JFrame implements Observer {
         channelMenu = new JMenu("Kanaler");
         channelMenu.add(new JMenuItem("Laddar kanaler..."));
 
+        JMenu fileMenu = new JMenu("Arkiv");
+        JMenuItem updateItem = new JMenuItem("Uppdatera nu");
+        updateItem.addActionListener(e -> performUpdate());
+        JMenuItem exitItem = new JMenuItem("Avsluta");
+        exitItem.addActionListener(e -> System.exit(0));
     }
 
 
