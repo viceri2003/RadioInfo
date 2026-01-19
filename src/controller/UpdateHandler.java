@@ -5,6 +5,7 @@ import model.Program;
 import model.Channel;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class UpdateHandler extends SwingWorker<Object, Void> {
     private final Integer channelId;
@@ -42,8 +43,12 @@ public class UpdateHandler extends SwingWorker<Object, Void> {
             Object result = get();
 
             if(channelId == null){
-
+                observer.channelsAvailable((List<Channel>) result);
+            }else{
+                observer.scheduleAvailable(channelId, (List<Program>) result);
             }
+        }catch(Exception e){
+            observer.errorOccurred("Kunde inte hämta data: " + e.getMessage());
         }
     }
 }
