@@ -4,7 +4,7 @@ import javax.swing.*;
 import model.Program;
 import model.Channel;
 
-public class UpdateHandler extends SwingWorker<Void, Void> {
+public class UpdateHandler extends SwingWorker<Object, Void> {
     private final Integer channelId;
     private final Observer observer;
     private final Parser parser = new Parser();
@@ -21,9 +21,11 @@ public class UpdateHandler extends SwingWorker<Void, Void> {
     }
 
     @Override
-    protected Void doInBackground() throws Exception {
+    protected Object doInBackground() throws Exception {
         if(channelId == null){
-
+            String url = "http://api.sr.se/api/v2/channels?format=xml";
+            String xml = client.fetchXml(url);
+            return parser.parseChannels(xml);
         }
     }
 }
