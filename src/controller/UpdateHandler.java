@@ -38,6 +38,12 @@ public class UpdateHandler extends SwingWorker<Object, Void> {
 
     @Override
     protected void done() {
+        try{
+            Object result = get();
 
+            if(channelId == null){
+
+            }
+        }
     }
 }
