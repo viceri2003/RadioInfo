@@ -6,6 +6,7 @@ import model.Program;
 import model.RadioModel;
 
 import javax.swing.*;
+import java.awt.*;
 import java.util.List;
 
 public class RadioInfo extends JFrame implements Observer {
@@ -41,8 +42,16 @@ public class RadioInfo extends JFrame implements Observer {
     }
 
     public void initGUI(){
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setSize(800, 600);
+        setLayout(new BorderLayout());
+
+        JMenuBar menuBar = new JMenuBar();
+        channelMenu = new JMenu("Kanaler");
+        channelMenu.add(new JMenuItem("Laddar kanaler..."));
 
     }
+
 
 
     @Override
