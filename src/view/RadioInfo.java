@@ -1,6 +1,7 @@
 package view;
 
 import controller.Observer;
+import controller.UpdateHandler;
 import model.Program;
 import model.RadioModel;
 
@@ -14,16 +15,30 @@ public class RadioInfo extends JFrame implements Observer {
     private JTable table;
     private JTextArea descriptionArea;
     private JMenu channelMenu;
-    private JLabel statusLavel;
+    private JLabel statusLabel;
     private int currentChannelId = -1;
     private Timer autoUpdateTimer;
 
     public RadioInfo() {
         super("Sveriges Radio");
+        initGUI();
+
+        autoUpdateTimer = new Timer(3600000, e -> performUpdate());
+        autoUpdateTimer.start();
+
+
     }
 
 
 
+
+    public void performUpdate(){
+        if(currentChannelId != -1){
+            statusLabel.setText("Uppdaterar tablå...");
+
+            new UpdateHandler(currentChannelId, this).execute();;
+        }
+    }
 
     public void initGUI(){
 
