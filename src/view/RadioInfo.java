@@ -55,6 +55,26 @@ public class RadioInfo extends JFrame implements Observer {
         updateItem.addActionListener(e -> performUpdate());
         JMenuItem exitItem = new JMenuItem("Avsluta");
         exitItem.addActionListener(e -> System.exit(0));
+
+        fileMenu.add(updateItem);
+        fileMenu.addSeparator();
+        fileMenu.add(exitItem);
+
+        menuBar.add(fileMenu);
+        menuBar.add(channelMenu);
+        setJMenuBar(menuBar);
+
+        table = new JTable(tableModel);
+        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        table.getSelectionModel().addListSelectionListener(e -> {
+            if(e.getValueIsAdjusting()){
+                updateDetailView();
+            }
+        })
+    }
+
+    private void updateDetailView(){
+
     }
 
 
