@@ -18,10 +18,16 @@ public class RadioInfo extends JFrame implements Observer {
     private int currentChannelId = -1;
     private Timer autoUpdateTimer;
 
+    public RadioInfo() {
+        super("Sveriges Radio");
+    }
 
 
 
 
+    public void initGUI(){
+
+    }
 
 
     @Override
