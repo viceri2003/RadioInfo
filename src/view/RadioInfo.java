@@ -97,6 +97,8 @@ public class RadioInfo extends JFrame implements Observer {
         imageLabel = new JLabel();
         imageLabel.setPreferredSize(new Dimension(160, 160));
         imageLabel.setHorizontalAlignment(JLabel.CENTER);
+        imageLabel.setBorder(BorderFactory.createEtchedBorder());
+        detailPanel.add(imageLabel, BorderLayout.EAST);
 
         statusLabel = new JLabel("Redo");
         statusLabel.setBorder(BorderFactory.createEtchedBorder());
