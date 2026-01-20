@@ -30,9 +30,6 @@ public class RadioInfo extends JFrame implements Observer {
 
     }
 
-
-
-
     public void performUpdate(){
         if(currentChannelId != -1){
             statusLabel.setText("Uppdaterar tablå...");
@@ -90,7 +87,14 @@ public class RadioInfo extends JFrame implements Observer {
     }
 
     private void updateDetailView(){
-
+        int row = table.getSelectedRow();
+        if(row >= 0){
+            Program p = tableModel.getProgram(row);
+            StringBuilder sb = new StringBuilder();
+            sb.append("Titel: ").append(p.getTitle()).append("\n");
+            sb.append("Tid: ").append(p.getStartTime()).append(" - ").append(p.getEndTime()).append("\n\n");
+            descriptionArea.setText(sb.toString());
+        }
     }
 
 
