@@ -144,6 +144,19 @@ public class RadioInfo extends JFrame implements Observer {
                     }
                     return null;
                 }
+                @Override
+                protected void done() {
+                    try{
+                        ImageIcon icon = get();
+                        if(icon != null){
+                            imageLabel.setText("");
+                            imageLabel.setIcon(icon);
+                        }else{
+
+                        }
+
+                    }
+                }
             }
 
         }
