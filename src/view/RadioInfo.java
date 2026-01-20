@@ -126,12 +126,14 @@ public class RadioInfo extends JFrame implements Observer {
     public void scheduleAvailable(int channelId, List<Program> programs) {
         model.updateSchedule(channelId, programs);
         if(currentChannelId == channelId){
-
+            tableModel.setPrograms(programs);
+            statusLabel.setText("Tablå uppdaterad: " + java.time.LocalDateTime.now());
         }
     }
 
     @Override
     public void errorOccured(String errorMessage){
-
+        statusLabel.setText("Fel: " + errorMessage);
+        JOptionPane.showMessageDialog(this, errorMessage, "Ett fel inträffade", JOptionPane.ERROR_MESSAGE);
     }
 }

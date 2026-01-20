@@ -9,5 +9,5 @@ public interface Observer {
 
     void scheduleAvailable(int channelId, List<Program> programs);
 
-    void errorOccurred(String errorMessage);
+    void errorOccured(String errorMessage);
 }
