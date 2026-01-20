@@ -132,8 +132,10 @@ public class RadioInfo extends JFrame implements Observer {
     }
 
     @Override
-    public void errorOccured(String errorMessage){
-        statusLabel.setText("Fel: " + errorMessage);
-        JOptionPane.showMessageDialog(this, errorMessage, "Ett fel inträffade", JOptionPane.ERROR_MESSAGE);
+    public void errorOccurred(String s) {
+        statusLabel.setText("Fel: " + s);
+        JOptionPane.showMessageDialog(this, s, "Ett fel inträffade", JOptionPane.ERROR_MESSAGE);
     }
+
+
 }
