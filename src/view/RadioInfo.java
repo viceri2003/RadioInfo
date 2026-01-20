@@ -108,8 +108,18 @@ public class RadioInfo extends JFrame implements Observer {
             item.addActionListener(e -> {
                 currentChannelId = channel.getId();
                 statusLabel.setText("Laddar tablå för " + channel.getName() + "...");
+
+                if(model.needsUpdate(currentChannelId)){
+                    new UpdateHandler(currentChannelId, this).execute();
+                }else{
+                    List<Program> cached = model.getSchedule(currentChannelId);
+                    tableModel.setPrograms(cached);
+                    statusLabel.setText("Visar cachad tablå för " + channel.getName());
+                }
             });
+            channelMenu.add(item);
         }
+        statusLabel.setText("Kanaler laddade");
     }
 
     @Override
