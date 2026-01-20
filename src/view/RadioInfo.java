@@ -92,6 +92,10 @@ public class RadioInfo extends JFrame implements Observer {
         JScrollPane descriptionScroll = new JScrollPane(descriptionArea);
         descriptionScroll.setPreferredSize(new Dimension(800, 150));
 
+        detailPanel.add(new JScrollPane(descriptionArea), BorderLayout.CENTER);
+
+
+
         statusLabel = new JLabel("Redo");
         statusLabel.setBorder(BorderFactory.createEtchedBorder());
 
