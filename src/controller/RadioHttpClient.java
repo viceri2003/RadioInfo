@@ -14,13 +14,24 @@ public class RadioHttpClient {
     }
 
     public String fetchXml(String urlString) throws Exception {
-        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(urlString)).GET().build();
+
+        String cleanUrl = urlString.trim();
+
+        System.out.println("DEBUG: Hämtar URL: [" + cleanUrl + "]");
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(cleanUrl))
+                .GET()
+                .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-        if(response.statusCode() != 200) {
-            throw new Exception("Servern svarade med felkod:  " + response.statusCode());
+        if (response.statusCode() != 200) {
+            System.out.println("DEBUG: Serverfel! Kod: " + response.statusCode());
+            throw new Exception("Servern svarade med felkod: " + response.statusCode());
         }
+
         return response.body();
     }
 }
+
