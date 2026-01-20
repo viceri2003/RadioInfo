@@ -130,6 +130,18 @@ public class RadioInfo extends JFrame implements Observer {
         String imgUrl = p.getImageUrl();
         imageLabel.setIcon(null);
 
+        if(imgUrl != null && !imgUrl.isEmpty()){
+            imageLabel.setText("Laddar bild...");
+
+            new SwingWorker<ImageIcon, Void>() {
+                @Override
+                protected ImageIcon doInBackground() throws Exception {
+
+                }
+            }
+
+        }
+
     }
 
     @Override
