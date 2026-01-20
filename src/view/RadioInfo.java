@@ -104,7 +104,7 @@ public class RadioInfo extends JFrame implements Observer {
         statusLabel.setBorder(BorderFactory.createEtchedBorder());
 
         add(tableScroll, BorderLayout.CENTER);
-        add(descriptionScroll, BorderLayout.SOUTH);
+        add(detailPanel, BorderLayout.SOUTH);
         add(statusLabel, BorderLayout.PAGE_END);
     }
 
