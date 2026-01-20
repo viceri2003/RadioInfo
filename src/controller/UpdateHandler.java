@@ -26,14 +26,14 @@ public class UpdateHandler extends SwingWorker<Object, Void> {
     @Override
     protected Object doInBackground() throws Exception {
         if(channelId == null){
-            String url = "http://api.sr.se/api/v2/channels?format=xml";
+            String url = "http://api.sr.se/api/v2/channels?format=xml&pagination=false";
             String xml = client.fetchXml(url);
             return parser.parseChannels(xml);
         }else{
             String date = LocalDate.now().toString();
-            String url =  "http://api.sr.se/api/v2/scheduledepisodes?channelid=" + channelId + "&date=" + date + "&format=xml";
+            String url =  "http://api.sr.se/api/v2/scheduledepisodes?channelid=" + channelId + "&date=" + date + "&format=xml&pagination=false";
             String xml = client.fetchXml(url);
-            return parser.parseChannels(xml);
+            return parser.parseSchedule(xml);
         }
     }
 

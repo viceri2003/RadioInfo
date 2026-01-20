@@ -25,6 +25,8 @@ public class RadioInfo extends JFrame implements Observer {
         super("Sveriges Radio");
         initGUI();
 
+        new UpdateHandler(this).execute();
+
         autoUpdateTimer = new Timer(3600000, e -> performUpdate());
         autoUpdateTimer.start();
 
