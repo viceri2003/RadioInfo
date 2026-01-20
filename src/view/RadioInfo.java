@@ -114,6 +114,13 @@ public class RadioInfo extends JFrame implements Observer {
            imageLabel.setText("");
            return;
         }
+
+        Program p = tableModel.getProgram(row);
+        DateTimeFormatter timeFmt = DateTimeFormatter.ofPattern("HH:mm");
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("Titel: ").append(p.getTitle()).append("\n");
+
     }
 
     @Override
