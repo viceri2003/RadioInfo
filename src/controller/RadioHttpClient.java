@@ -17,7 +17,6 @@ public class RadioHttpClient {
 
         String cleanUrl = urlString.trim();
 
-        System.out.println("DEBUG: Hämtar URL: [" + cleanUrl + "]");
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(cleanUrl))
@@ -27,7 +26,6 @@ public class RadioHttpClient {
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
         if (response.statusCode() != 200) {
-            System.out.println("DEBUG: Serverfel! Kod: " + response.statusCode());
             throw new Exception("Servern svarade med felkod: " + response.statusCode());
         }
 

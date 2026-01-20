@@ -28,8 +28,6 @@ public class UpdateHandler extends SwingWorker<Object, Void> {
         if (channelId == null) {
             String url = "https://api.sr.se/api/v2/channels?pagination=false";
 
-            System.out.println("DEBUG: Försöker hämta kanaler: " + url);
-
             String xml = client.fetchXml(url);
             return parser.parseChannels(xml);
         } else {
@@ -37,8 +35,6 @@ public class UpdateHandler extends SwingWorker<Object, Void> {
 
             String url = "https://api.sr.se/api/v2/scheduledepisodes?channelid=" + channelId +
                     "&date=" + date + "&pagination=false";
-
-            System.out.println("DEBUG: Försöker hämta tablå: " + url);
 
             String xml = client.fetchXml(url);
             return parser.parseSchedule(xml);

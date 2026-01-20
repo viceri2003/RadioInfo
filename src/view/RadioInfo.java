@@ -136,7 +136,13 @@ public class RadioInfo extends JFrame implements Observer {
             new SwingWorker<ImageIcon, Void>() {
                 @Override
                 protected ImageIcon doInBackground() throws Exception {
-
+                    URL url = new URL(imgUrl);
+                    BufferedImage image = ImageIO.read(url);
+                    if(image != null){
+                        Image scaledImage = image.getScaledInstance(160, 160, Image.SCALE_SMOOTH);
+                        return new ImageIcon(scaledImage);
+                    }
+                    return null;
                 }
             }
 
