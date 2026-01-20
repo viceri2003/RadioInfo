@@ -25,6 +25,7 @@ public class RadioInfo extends JFrame implements Observer {
     private JLabel statusLabel;
     private int currentChannelId = -1;
     private Timer autoUpdateTimer;
+    private JLabel imageLabel;
 
     public RadioInfo() {
         super("Sveriges Radio");
