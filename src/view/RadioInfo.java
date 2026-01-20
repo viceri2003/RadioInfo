@@ -124,6 +124,10 @@ public class RadioInfo extends JFrame implements Observer {
 
     @Override
     public void scheduleAvailable(int channelId, List<Program> programs) {
+        model.updateSchedule(channelId, programs);
+        if(currentChannelId == channelId){
+
+        }
     }
 
     @Override
