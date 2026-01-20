@@ -2,6 +2,7 @@ package view;
 
 import controller.Observer;
 import controller.UpdateHandler;
+import model.Channel;
 import model.Program;
 import model.RadioModel;
 
@@ -97,11 +98,18 @@ public class RadioInfo extends JFrame implements Observer {
         }
     }
 
-
-
     @Override
-    public void channelsAvailable(){
+    public void channelsAvailable(List<Channel> channels){
+        model.updateChannels(channels);
+        channelMenu.removeAll();
 
+        for(Channel channel : channels){
+            JMenuItem item = new JMenuItem(channel.getName());
+            item.addActionListener(e -> {
+                currentChannelId = channel.getId();
+                statusLabel.setText("Laddar tablå för " + channel.getName() + "...");
+            });
+        }
     }
 
     @Override
