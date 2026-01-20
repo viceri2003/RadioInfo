@@ -120,6 +120,15 @@ public class RadioInfo extends JFrame implements Observer {
 
         StringBuilder sb = new StringBuilder();
         sb.append("Titel: ").append(p.getTitle()).append("\n");
+        sb.append("Tid ").append(p.getStartTime().format(timeFmt)).append(" - ").append(p.getEndTime().format(timeFmt)).append("\n");
+
+        sb.append(p.getDescription());
+
+        descriptionArea.setText(sb.toString());
+        descriptionArea.setCaretPosition(0);
+
+        String imgUrl = p.getImageUrl();
+        imageLabel.setIcon(null);
 
     }
 
