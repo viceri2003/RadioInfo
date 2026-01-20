@@ -83,8 +83,6 @@ public class RadioInfo extends JFrame implements Observer {
         detailPanel.setBorder(BorderFactory.createTitledBorder("Programinformation"));
         detailPanel.setPreferredSize(new Dimension(800, 200));
 
-
-
         descriptionArea = new JTextArea();
         descriptionArea.setEditable(false);
         descriptionArea.setLineWrap(true);
@@ -110,12 +108,11 @@ public class RadioInfo extends JFrame implements Observer {
 
     private void updateDetailView(){
         int row = table.getSelectedRow();
-        if(row >= 0){
-            Program p = tableModel.getProgram(row);
-            StringBuilder sb = new StringBuilder();
-            sb.append("Titel: ").append(p.getTitle()).append("\n");
-            sb.append("Tid: ").append(p.getStartTime()).append(" - ").append(p.getEndTime()).append("\n\n");
-            descriptionArea.setText(sb.toString());
+        if(row < 0){
+           descriptionArea.setText("");
+           imageLabel.setIcon(null);
+           imageLabel.setText("");
+           return;
         }
     }
 
