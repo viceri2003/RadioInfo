@@ -71,10 +71,9 @@ public class RadioInfo extends JFrame implements Observer {
 
         table = new JTable(tableModel);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
         table.getSelectionModel().addListSelectionListener(e -> {
-            if(!e.getValueIsAdjusting()){
-                updateDetailView();
-            }
+            boolean hasSelection = table.getSelectedRow() >= 0;
         });
         JScrollPane tableScroll = new JScrollPane(table);
 
