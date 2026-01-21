@@ -89,8 +89,14 @@ public class RadioInfo extends JFrame implements Observer {
         JPanel buttonPanel = new JPanel();
         buttonPanel.add(detailsButton);
 
+        statusLabel = new JLabel("Redo");
+        statusLabel.setBorder(BorderFactory.createEtchedBorder());
+
+        buttonPanel.add(buttonPanel, BorderLayout.CENTER);
+        bottomPanel.add(statusLabel, BorderLayout.SOUTH);
+
         add(tableScroll, BorderLayout.CENTER);
-        add(bottomContainer, BorderLayout.SOUTH);
+        add(buttonPanel, BorderLayout.SOUTH);
     }
 
     private void openPopUp(){
