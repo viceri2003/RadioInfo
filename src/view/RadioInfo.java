@@ -20,12 +20,11 @@ public class RadioInfo extends JFrame implements Observer {
     private final RadioModel model = new RadioModel();
     private final ProgramTableModel tableModel = new ProgramTableModel();
     private JTable table;
-    private JTextArea descriptionArea;
     private JMenu channelMenu;
     private JLabel statusLabel;
     private int currentChannelId = -1;
     private Timer autoUpdateTimer;
-    private JLabel imageLabel;
+    private JButton detailsButton;
 
     public RadioInfo() {
         super("Sveriges Radio");
@@ -87,8 +86,9 @@ public class RadioInfo extends JFrame implements Observer {
         descriptionArea.setEditable(false);
         descriptionArea.setLineWrap(true);
         descriptionArea.setWrapStyleWord(true);
+
         JScrollPane descriptionScroll = new JScrollPane(descriptionArea);
-        descriptionScroll.setPreferredSize(new Dimension(800, 150));
+        descriptionScroll.setPreferredSize(new Dimension(800, 200));
 
         detailPanel.add(new JScrollPane(descriptionArea), BorderLayout.CENTER);
 
@@ -101,9 +101,12 @@ public class RadioInfo extends JFrame implements Observer {
         statusLabel = new JLabel("Redo");
         statusLabel.setBorder(BorderFactory.createEtchedBorder());
 
+        JPanel bottomContainer = new JPanel(new BorderLayout());
+        bottomContainer.add(detailPanel, BorderLayout.CENTER);
+        bottomContainer.add(statusLabel, BorderLayout.SOUTH);
+
         add(tableScroll, BorderLayout.CENTER);
-        add(detailPanel, BorderLayout.SOUTH);
-        add(statusLabel, BorderLayout.PAGE_END);
+        add(bottomContainer, BorderLayout.SOUTH);
     }
 
     private void updateDetailView(){
