@@ -74,35 +74,10 @@ public class RadioInfo extends JFrame implements Observer {
 
         table.getSelectionModel().addListSelectionListener(e -> {
             boolean hasSelection = table.getSelectedRow() >= 0;
+            detailsButton.setEnabled(hasSelection);
         });
         JScrollPane tableScroll = new JScrollPane(table);
 
-        JPanel detailPanel = new JPanel(new BorderLayout(10, 10));
-        detailPanel.setBorder(BorderFactory.createTitledBorder("Programinformation"));
-        detailPanel.setPreferredSize(new Dimension(800, 200));
-
-        descriptionArea = new JTextArea();
-        descriptionArea.setEditable(false);
-        descriptionArea.setLineWrap(true);
-        descriptionArea.setWrapStyleWord(true);
-
-        JScrollPane descriptionScroll = new JScrollPane(descriptionArea);
-        descriptionScroll.setPreferredSize(new Dimension(800, 200));
-
-        detailPanel.add(new JScrollPane(descriptionArea), BorderLayout.CENTER);
-
-        imageLabel = new JLabel();
-        imageLabel.setPreferredSize(new Dimension(160, 160));
-        imageLabel.setHorizontalAlignment(JLabel.CENTER);
-        imageLabel.setBorder(BorderFactory.createEtchedBorder());
-        detailPanel.add(imageLabel, BorderLayout.EAST);
-
-        statusLabel = new JLabel("Redo");
-        statusLabel.setBorder(BorderFactory.createEtchedBorder());
-
-        JPanel bottomContainer = new JPanel(new BorderLayout());
-        bottomContainer.add(detailPanel, BorderLayout.CENTER);
-        bottomContainer.add(statusLabel, BorderLayout.SOUTH);
 
         add(tableScroll, BorderLayout.CENTER);
         add(bottomContainer, BorderLayout.SOUTH);
