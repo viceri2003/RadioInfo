@@ -80,6 +80,11 @@ public class RadioInfo extends JFrame implements Observer {
 
         JPanel bottomPanel = new JPanel(new BorderLayout());
 
+        detailsButton = new JButton("Visa Programinformation");
+        detailsButton.setEnabled(false);
+        detailsButton.addActionListener(e -> {
+
+        })
 
         add(tableScroll, BorderLayout.CENTER);
         add(bottomContainer, BorderLayout.SOUTH);
