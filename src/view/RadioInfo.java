@@ -100,10 +100,10 @@ public class RadioInfo extends JFrame implements Observer {
     }
 
     private void openPopUp(){
-
+        int row = table.getSelectedRow();
     }
 
-    private void updateDetailView(){
+    /*private void updateDetailView(){
         int row = table.getSelectedRow();
         if(row < 0){
            descriptionArea.setText("");
@@ -159,7 +159,7 @@ public class RadioInfo extends JFrame implements Observer {
         } else {
             imageLabel.setText("Ingen bild tillgänglig");
         }
-    }
+    }*/
 
     @Override
     public void channelsAvailable(List<Channel> channels){
