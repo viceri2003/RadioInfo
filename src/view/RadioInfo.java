@@ -78,6 +78,8 @@ public class RadioInfo extends JFrame implements Observer {
         });
         JScrollPane tableScroll = new JScrollPane(table);
 
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+
 
         add(tableScroll, BorderLayout.CENTER);
         add(bottomContainer, BorderLayout.SOUTH);
