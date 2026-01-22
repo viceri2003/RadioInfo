@@ -139,7 +139,7 @@ public class RadioInfo extends JFrame implements Observer {
         String imgUrl = p.getImageUrl();
 
         if(imgUrl != null && !imgUrl.isEmpty()){
-            imageLabel.setText("Laddar bild...");
+            popUpLabel.setText("Laddar bild...");
 
             new SwingWorker<ImageIcon, Void>() {
                 @Override
@@ -157,18 +157,18 @@ public class RadioInfo extends JFrame implements Observer {
                     try {
                         ImageIcon icon = get();
                         if (icon != null) {
-                            imageLabel.setText("");
-                            imageLabel.setIcon(icon);
+                            popUpLabel.setText("");
+                            popUpLabel.setIcon(icon);
                         } else {
-                            imageLabel.setText("Ingen bild");
+                            popUpLabel.setText("Ingen bild");
                         }
                     } catch (Exception e) {
-                        imageLabel.setText("Fel vid bildladdning");
+                        popUpLabel.setText("Fel vid bildladdning");
                     }
                 }
             }.execute();
         } else {
-            imageLabel.setText("Ingen bild tillgänglig");
+            popUpLabel.setText("Ingen bild tillgänglig");
         }
 
     }
