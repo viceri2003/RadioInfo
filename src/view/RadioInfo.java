@@ -131,6 +131,9 @@ public class RadioInfo extends JFrame implements Observer {
 
         dialog.add(new JScrollPane(descArea), BorderLayout.CENTER);
 
+        JLabel popUpLabel = new JLabel();
+        popUpLabel.setPreferredSize(new Dimension(200,200));
+        popUpLabel.setHorizontalAlignment(JLabel.CENTER);
 
     }
 
