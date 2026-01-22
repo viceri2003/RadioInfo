@@ -101,6 +101,24 @@ public class RadioInfo extends JFrame implements Observer {
 
     private void openPopUp(){
         int row = table.getSelectedRow();
+        if(row < 0){
+            return;
+        }
+
+        Program p = tableModel.getProgram(row);
+        JDialog dialog = new JDialog(this, "Programinformation", true);
+        dialog.setSize(600,400);
+        dialog.setLocationRelativeTo(this);
+        dialog.setLayout(new BorderLayout(10,10));
+
+        JPanel headerPanel = new JPanel(new BorderLayout());
+        headerPanel.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+        JLabel titleLabel = new JLabel(p.getTitle());
+        titleLabel.setFont(new Font("Serif", Font.BOLD, 20));
+
+
+
+
     }
 
     /*private void updateDetailView(){
