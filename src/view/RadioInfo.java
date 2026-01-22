@@ -134,6 +134,42 @@ public class RadioInfo extends JFrame implements Observer {
         JLabel popUpLabel = new JLabel();
         popUpLabel.setPreferredSize(new Dimension(200,200));
         popUpLabel.setHorizontalAlignment(JLabel.CENTER);
+        dialog.add(popUpLabel, BorderLayout.SOUTH);
+
+        String imgUrl = p.getImageUrl();
+
+        if(imgUrl != null && !imgUrl.isEmpty()){
+            imageLabel.setText("Laddar bild...");
+
+            new SwingWorker<ImageIcon, Void>() {
+                @Override
+                protected ImageIcon doInBackground() throws Exception {
+                    URL url = new URL(imgUrl);
+                    BufferedImage image = ImageIO.read(url);
+                    if(image != null){
+                        Image scaledImage = image.getScaledInstance(160, 160, Image.SCALE_SMOOTH);
+                        return new ImageIcon(scaledImage);
+                    }
+                    return null;
+                }
+                @Override
+                protected void done() {
+                    try {
+                        ImageIcon icon = get();
+                        if (icon != null) {
+                            imageLabel.setText("");
+                            imageLabel.setIcon(icon);
+                        } else {
+                            imageLabel.setText("Ingen bild");
+                        }
+                    } catch (Exception e) {
+                        imageLabel.setText("Fel vid bildladdning");
+                    }
+                }
+            }.execute();
+        } else {
+            imageLabel.setText("Ingen bild tillgänglig");
+        }
 
     }
 
