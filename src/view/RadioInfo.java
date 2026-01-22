@@ -174,6 +174,11 @@ public class RadioInfo extends JFrame implements Observer {
     private void updateDetailView(){
         int row = table.getSelectedRow();
 
+        boolean hasSelection = (row >=0);
+
+        if(detailsButton != null){
+            detailsButton.setEnabled(hasSelection);
+        }
     }
 
     @Override
