@@ -123,6 +123,11 @@ public class RadioInfo extends JFrame implements Observer {
 
         dialog.add(headerPanel, BorderLayout.NORTH);
 
+        JTextArea descArea = new JTextArea(p.getDescription());
+        descArea.setLineWrap(true);
+        descArea.setWrapStyleWord(true);
+        descArea.setEditable(false);
+        descArea.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 
 
     }
