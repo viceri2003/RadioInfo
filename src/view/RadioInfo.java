@@ -167,69 +167,14 @@ public class RadioInfo extends JFrame implements Observer {
                     }
                 }
             }.execute();
-        } else {
-            popUpLabel.setText("Ingen bild tillgänglig");
         }
-
+        dialog.setVisible(true);
     }
 
-    /*private void updateDetailView(){
+    private void updateDetailView(){
         int row = table.getSelectedRow();
-        if(row < 0){
-           descriptionArea.setText("");
-           imageLabel.setIcon(null);
-           imageLabel.setText("");
-           return;
-        }
 
-        Program p = tableModel.getProgram(row);
-        DateTimeFormatter timeFmt = DateTimeFormatter.ofPattern("HH:mm");
-
-        StringBuilder sb = new StringBuilder();
-        sb.append("Titel: ").append(p.getTitle()).append("\n");
-        sb.append("Tid ").append(p.getStartTime().format(timeFmt)).append(" - ").append(p.getEndTime().format(timeFmt)).append("\n");
-
-        sb.append(p.getDescription());
-
-        descriptionArea.setText(sb.toString());
-        descriptionArea.setCaretPosition(0);
-
-        String imgUrl = p.getImageUrl();
-        imageLabel.setIcon(null);
-
-        if(imgUrl != null && !imgUrl.isEmpty()){
-            imageLabel.setText("Laddar bild...");
-
-            new SwingWorker<ImageIcon, Void>() {
-                @Override
-                protected ImageIcon doInBackground() throws Exception {
-                    URL url = new URL(imgUrl);
-                    BufferedImage image = ImageIO.read(url);
-                    if(image != null){
-                        Image scaledImage = image.getScaledInstance(160, 160, Image.SCALE_SMOOTH);
-                        return new ImageIcon(scaledImage);
-                    }
-                    return null;
-                }
-                @Override
-                protected void done() {
-                    try {
-                        ImageIcon icon = get();
-                        if (icon != null) {
-                            imageLabel.setText("");
-                            imageLabel.setIcon(icon);
-                        } else {
-                            imageLabel.setText("Ingen bild");
-                        }
-                    } catch (Exception e) {
-                        imageLabel.setText("Fel vid bildladdning");
-                    }
-                }
-            }.execute();
-        } else {
-            imageLabel.setText("Ingen bild tillgänglig");
-        }
-    }*/
+    }
 
     @Override
     public void channelsAvailable(List<Channel> channels){
