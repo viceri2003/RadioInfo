@@ -115,7 +115,13 @@ public class RadioInfo extends JFrame implements Observer {
         headerPanel.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
         JLabel titleLabel = new JLabel(p.getTitle());
         titleLabel.setFont(new Font("Serif", Font.BOLD, 20));
+        DateTimeFormatter timeFmt = DateTimeFormatter.ofPattern("HH:mm");
+        JLabel timeLabel = new JLabel(p.getStartTime().format(timeFmt) + " - ");
 
+        headerPanel.add(titleLabel, BorderLayout.NORTH);
+        headerPanel.add(timeLabel, BorderLayout.CENTER);
+
+        dialog.add(headerPanel, BorderLayout.NORTH);
 
 
 
