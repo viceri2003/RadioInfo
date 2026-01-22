@@ -92,7 +92,7 @@ public class RadioInfo extends JFrame implements Observer {
         statusLabel = new JLabel("Redo");
         statusLabel.setBorder(BorderFactory.createEtchedBorder());
 
-        buttonPanel.add(buttonPanel, BorderLayout.CENTER);
+        bottomPanel.add(buttonPanel, BorderLayout.CENTER);
         bottomPanel.add(statusLabel, BorderLayout.SOUTH);
 
         add(tableScroll, BorderLayout.CENTER);
