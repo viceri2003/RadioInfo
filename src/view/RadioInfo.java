@@ -96,7 +96,7 @@ public class RadioInfo extends JFrame implements Observer {
         bottomPanel.add(statusLabel, BorderLayout.SOUTH);
 
         add(tableScroll, BorderLayout.CENTER);
-        add(buttonPanel, BorderLayout.SOUTH);
+        add(bottomPanel, BorderLayout.SOUTH);
     }
 
     private void openPopUp(){
@@ -116,7 +116,7 @@ public class RadioInfo extends JFrame implements Observer {
         JLabel titleLabel = new JLabel(p.getTitle());
         titleLabel.setFont(new Font("Serif", Font.BOLD, 20));
         DateTimeFormatter timeFmt = DateTimeFormatter.ofPattern("HH:mm");
-        JLabel timeLabel = new JLabel(p.getStartTime().format(timeFmt) + " - ");
+        JLabel timeLabel = new JLabel(p.getStartTime().format(timeFmt) + " - " +  p.getEndTime().format(timeFmt));
 
         headerPanel.add(titleLabel, BorderLayout.NORTH);
         headerPanel.add(timeLabel, BorderLayout.CENTER);
