@@ -14,22 +14,21 @@ public class RadioHttpClient {
     }
 
     public String fetchXml(String urlString) throws Exception {
+        try {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(urlString.trim()))
+                    .GET()
+                    .build();
 
-        String cleanUrl = urlString.trim();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(cleanUrl))
-                .GET()
-                .build();
-
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-        if (response.statusCode() != 200) {
-            throw new Exception("Servern svarade med felkod: " + response.statusCode());
+            if (response.statusCode() != 200) {
+                throw new Exception("Serverfel: " + response.statusCode());
+            }
+            return response.body();
+        } catch (java.io.IOException e) {
+            throw new Exception("Ingen internetanslutning.");
         }
-
-        return response.body();
     }
 }
 
