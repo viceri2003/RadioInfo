@@ -22,23 +22,19 @@ public class RadioModel {
         }
     }
 
-    public synchronized void updateSchedule(int channelId, List<Program> programs) {
+    public void updateSchedule(int channelId, List<Program> programs) {
         scheduleCache.put(channelId, programs);
         lastUpdateTimestamp.put(channelId, System.currentTimeMillis());
     }
 
-    public synchronized List<Program> getSchedule(int channelId) {
+    public List<Program> getSchedule(int channelId) {
         return scheduleCache.getOrDefault(channelId, new ArrayList<>());
     }
 
     public boolean needsUpdate(int channelId) {
         Long lastUpdate = lastUpdateTimestamp.get(channelId);
-        if(lastUpdate == null) {
-            return true;
-        }
-
-        long oneHourInMills = 3600000;
-        return (System.currentTimeMillis() - lastUpdate) > oneHourInMills;
+        if (lastUpdate == null) return true;
+        return (System.currentTimeMillis() - lastUpdate) > 3600000;
     }
 
     public void forceUpdate(int channelId) {

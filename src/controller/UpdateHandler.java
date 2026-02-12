@@ -65,7 +65,7 @@ public class UpdateHandler extends SwingWorker<Object, Void> {
             }
         }catch(Exception e){
             /*e.printStackTrace();*/
-            observer.errorOccurred("Kunde inte hämta data: " + e.getMessage());
+            observer.errorOccurred("Kunde inte ansluta till Sveriges Radio. Kontrollera din internetanslutning.");
         }
     }
 }
