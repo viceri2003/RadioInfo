@@ -22,12 +22,12 @@ public class RadioModel {
         }
     }
 
-    public void updateSchedule(int channelId, List<Program> programs) {
+    public synchronized void updateSchedule(int channelId, List<Program> programs) {
         scheduleCache.put(channelId, programs);
         lastUpdateTimestamp.put(channelId, System.currentTimeMillis());
     }
 
-    public List<Program> getSchedule(int channelId) {
+    public synchronized List<Program> getSchedule(int channelId) {
         return scheduleCache.getOrDefault(channelId, new ArrayList<>());
     }
 
