@@ -39,10 +39,9 @@ public class UpdateHandler extends SwingWorker<Object, Void> {
                 String date = now.plusDays(i).toLocalDate().toString();
                 String url = "https://api.sr.se/api/v2/scheduledepisodes?channelid=" + channelId +
                         "&date=" + date + "&pagination=false";
-                try {
-                    allPrograms.addAll(parser.parseSchedule(client.fetchXml(url)));
-                } catch (Exception e) {
-                }
+
+                String xml = client.fetchXml(url);
+                allPrograms.addAll(parser.parseSchedule(xml));
             }
 
             return allPrograms.stream()
@@ -55,17 +54,16 @@ public class UpdateHandler extends SwingWorker<Object, Void> {
 
     @Override
     protected void done() {
-        try{
+        try {
             Object result = get();
-
-            if(channelId == null){
+            if (channelId == null) {
                 observer.channelsAvailable((List<Channel>) result);
-            }else{
+            } else {
                 observer.scheduleAvailable(channelId, (List<Program>) result);
             }
-        }catch(Exception e){
-            /*e.printStackTrace();*/
-            observer.errorOccurred("Kunde inte ansluta till Sveriges Radio. Kontrollera din internetanslutning.");
+        } catch (Exception e) {
+            String msg = (e.getCause() != null) ? e.getCause().getMessage() : e.getMessage();
+            observer.errorOccurred(msg);
         }
     }
 }
