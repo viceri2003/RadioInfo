@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="ou3-appjava:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/ou3_appjava_jar</output-path>
+    <root id="archive" name="ou3-appjava.jar">
+      <element id="module-output" name="ou3-appjava" />
+    </root>
+  </artifact>
+</component>
